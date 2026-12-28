@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><title>E-Voting System</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2f7;color:#1e293b}
+nav{background:#1e3a5f;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+nav b{font-size:20px}nav span{cursor:pointer;margin-left:16px;font-size:14px}
+.wrap{max-width:1100px;margin:auto;padding:25px 15px}
+.page{display:none}.page.on{display:block}
+.card{background:#fff;border:1px solid #dbe3ec;border-radius:10px;padding:28px;max-width:450px;margin:30px auto;box-shadow:0 4px 14px #0001}
+h2{color:#1e3a5f;margin-bottom:6px}.sub{color:#64748b;font-size:14px;margin-bottom:18px}
+label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:6px;margin-top:5px}
+.btn{background:#1d4ed8;color:#fff;border:none;width:100%;padding:12px;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:16px}
+.btn:hover{background:#1e40af}.white{background:#fff;color:#1e293b;border:1px solid #cbd5e1}
+.green{background:#15803d}.red{background:#dc2626}.small{font-size:13px;text-align:center;margin-top:14px}
+a{color:#1d4ed8;cursor:pointer;font-weight:bold;text-decoration:none}
+.hero{background:#1e3a5f;color:#fff;border-radius:12px;padding:45px 30px;text-align:center}
+.hero h1{font-size:36px;margin-bottom:10px}.hero button{width:auto;padding:12px 28px;margin:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
+.box{background:#fff;border:1px solid #dbe3ec;border-radius:10px;padding:22px;text-align:center}
+.box h3{margin:10px 0 4px}.box p{color:#64748b;font-size:14px}
+.pic{width:70px;height:70px;border-radius:50%;background:#dbeafe;color:#1d4ed8;font-size:28px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:auto}
+.stat{font-size:32px;font-weight:bold;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:15px}
+th,td{border:1px solid #e2e8f0;padding:11px;text-align:left;font-size:14px}th{background:#1e3a5f;color:#fff}
+.barbg{background:#e2e8f0;height:22px;border-radius:5px;overflow:hidden;margin:6px 0 16px}
+.bar{height:100%;background:#1d4ed8;color:#fff;font-size:12px;padding:3px 8px}
+.otp{display:flex;gap:8px}.otp input{text-align:center;font-size:20px;font-weight:bold}
+.side{display:grid;grid-template-columns:220px 1fr;gap:18px}@media(max-width:700px){.side{grid-template-columns:1fr}}
+.menu{background:#1e3a5f;color:#fff;border-radius:10px;padding:18px;height:fit-content}
+.menu div{padding:11px;cursor:pointer;border-radius:6px}.menu div:hover{background:#2c5282}
+.badge{background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+</style></head><body>
+<nav><b>🗳️ E-Voting System</b><div><span onclick="show('home')">Home</span><span onclick="show('result')">Result</span><span onclick="show('dashboard')">Dashboard</span><span onclick="show('adminLogin')">Admin</span><span onclick="logout()">Logout</span></div></nav>
+<div class="wrap">
+
+<div id="login" class="page on"><div class="card"><h2>Voter Login</h2><p class="sub">Login to cast your vote securely</p>
+<label>Email Address</label><input id="lEmail" value="asila@gmail.com">
+<label>Password</label><input id="lPass" type="password" value="12345">
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px"><label style="margin:0"><input type="checkbox" style="width:auto" onclick="lPass.type=this.checked?'text':'password'"> Show Password</label><a onclick="forgot()">Forgot Password?</a></div>
+<button class="btn" onclick="doLogin()">Login</button>
+<button class="btn white" onclick="googleLogin()"><b style="color:#ea4335">G</b> Continue with Google</button>
+<p class="small">New voter? <a onclick="show('signup')">Create Account</a></p></div></div>
+
+<div id="signup" class="page"><div class="card"><h2>Create Account</h2><p class="sub">Register as a voter</p>
+<label>Voter ID</label><input id="sId" placeholder="TN1234567"><label>Full Name</label><input id="sName" placeholder="Your name">
+<label>Email</label><input id="sEmail" placeholder="you@gmail.com"><label>Mobile</label><input id="sMobile" placeholder="9876543210">
+<label>Password</label><input id="sPass" type="password"><label style="font-weight:normal"><input type="checkbox" style="width:auto" onclick="sPass.type=this.checked?'text':'password'"> Show Password</label>
+<button class="btn" onclick="doSignup()">Sign Up</button><p class="small">Already registered? <a onclick="show('login')">Login</a></p></div></div>
+
+<div id="otp" class="page"><div class="card"><h2>OTP Verification</h2><p class="sub">Demo OTP: <b>123456</b></p>
+<div class="otp"><input maxlength="1" class="o"><input maxlength="1" class="o"><input maxlength="1" class="o"><input maxlength="1" class="o"><input maxlength="1" class="o"><input maxlength="1" class="o"></div>
+<button class="btn" onclick="verifyOtp()">Verify & Continue</button>
+<p class="small"><span id="timer"></span> <a id="resend" onclick="startTimer()">Resend OTP</a></p></div></div>
+
+<div id="home" class="page"><div class="hero"><h1>Welcome, <span class="uname">Asila</span></h1><p>College Election 2026 &nbsp;|&nbsp; Voting Status: <b id="vStatus">Open</b></p>
+<button class="btn green" onclick="show('vote')">Cast Your Vote</button><button class="btn white" onclick="show('result')">View Result</button></div>
+<div class="grid"><div class="box"><div class="stat" id="hVoters">0</div><p>Total Voters</p></div><div class="box"><div class="stat" id="hVotes">0</div><p>Votes Cast</p></div><div class="box"><div class="stat">4</div><p>Candidates</p></div><div class="box"><div class="stat" id="hTurn">0%</div><p>Turnout</p></div></div></div>
+
+<div id="vote" class="page"><h2>Cast Your Vote</h2><p class="sub">Select one candidate. You can vote only once.</p><div class="grid" id="candGrid"></div></div>
+
+<div id="result" class="page"><h2>Election Result</h2><p class="sub" id="winnerText"></p><div class="box" style="text-align:left" id="resultBox"></div>
+<button class="btn" style="max-width:250px" onclick="show('home')">Back to Home</button></div>
+
+<div id="dashboard" class="page"><h2>User Dashboard</h2><p class="sub">Your profile and voting status</p>
+<div class="grid"><div class="box"><div class="pic" id="dPic">A</div><h3 class="uname">Asila</h3><p id="dEmail"></p><p id="dId"></p></div>
+<div class="box"><h3>Voting Status</h3><p id="dStatus" style="font-size:18px;margin-top:10px"></p></div>
+<div class="box"><h3>Update Profile</h3><input id="newName" placeholder="New name"><button class="btn" onclick="updateProfile()">Save Name</button></div></div></div>
+
+<div id="adminLogin" class="page"><div class="card"><h2>Admin Login</h2><p class="sub">admin@gmail.com / admin123</p>
+<label>Admin Email</label><input id="aEmail" value="admin@gmail.com"><label>Password</label><input id="aPass" type="password" value="admin123">
+<label style="font-weight:normal"><input type="checkbox" style="width:auto" onclick="aPass.type=this.checked?'text':'password'"> Show Password</label>
+<button class="btn" onclick="adminLogin()">Login as Admin</button><p class="small"><a onclick="show('login')">← Voter Login</a></p></div></div>
+
+<div id="admin" class="page"><div class="side"><div class="menu"><h3 style="margin-bottom:12px">Admin Panel</h3>
+<div onclick="adminTab('aDash')">📊 Dashboard</div><div onclick="adminTab('aUsers')">👥 Manage Users</div><div onclick="adminTab('aCand')">🧑 Candidates</div><div onclick="adminTab('aSet')">⚙️ Settings</div><div onclick="logout()">🚪 Logout</div></div>
+<div>
+<div id="aDash" class="atab"><h2>Admin Dashboard</h2><div class="grid">
+<div class="box"><div class="stat" id="aVoters">0</div><p>Total Voters</p></div><div class="box"><div class="stat" id="aVotes">0</div><p>Total Votes</p></div>
+<div class="box"><div class="stat" id="aPending">0</div><p>Yet to Vote</p></div><div class="box"><h3>🏆 Leading</h3><p id="aWinner" style="font-size:18px;color:#15803d;font-weight:bold"></p></div></div>
+<div class="box" style="text-align:left;margin-top:16px"><h3 style="margin-bottom:14px">Live Vote Count</h3><div id="adminBars"></div></div></div>
+
+<div id="aUsers" class="atab" style="display:none"><h2>Manage Users</h2><input id="search" placeholder="Search voter name..." oninput="renderUsers()">
+<table><tr><th>Name</th><th>Voter ID</th><th>Email</th><th>Status</th><th>Action</th></tr><tbody id="userTable"></tbody></table></div>
+
+<div id="aCand" class="atab" style="display:none"><h2>Candidates</h2><div class="grid" id="adminCand"></div></div>
+
+<div id="aSet" class="atab" style="display:none"><h2>Settings</h2><div class="box" style="text-align:left">
+<p><b>Voting:</b> <span id="setStatus"></span></p><button class="btn" style="max-width:280px" onclick="toggleVoting()">Open / Close Voting</button>
+<button class="btn red" style="max-width:280px" onclick="resetVotes()">Reset All Votes</button>
+<button class="btn white" style="max-width:280px" onclick="downloadResult()">Download Result</button></div></div>
+</div></div></div>
+
+</div>
+<script>
+let users=JSON.parse(localStorage.getItem('ev_users')||'[{"id":"TN1001","name":"Asila","email":"asila@gmail.com","pass":"12345"}]');
+let cands=JSON.parse(localStorage.getItem('ev_cands')||'[{"name":"Arun Kumar","party":"Student Union","votes":8},{"name":"Priya Sharma","party":"Youth Front","votes":6},{"name":"Mohammed Rizwan","party":"Unity Party","votes":4},{"name":"Divya Lakshmi","party":"Progress Party","votes":3}]');
+let voted=JSON.parse(localStorage.getItem('ev_voted')||'[]');
+let openVoting=localStorage.getItem('ev_open')!=='no';
+let cur=users[0];
+function save(){localStorage.setItem('ev_users',JSON.stringify(users));localStorage.setItem('ev_cands',JSON.stringify(cands));localStorage.setItem('ev_voted',JSON.stringify(voted));localStorage.setItem('ev_open',openVoting?'yes':'no')}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');render();scrollTo(0,0)}
+function doLogin(){let u=users.find(x=>x.email==lEmail.value.trim()&&x.pass==lPass.value);if(!u)return alert('Wrong email or password');cur=u;show('otp');startTimer()}
+function googleLogin(){cur=users[0];alert('Signed in with Google as '+cur.email);show('home')}
+function forgot(){let e=prompt('Enter your email');let u=users.find(x=>x.email==e);alert(u?'Your password is: '+u.pass:'Email not found')}
+function doSignup(){if(!sId.value||!sName.value||!sEmail.value||!sPass.value)return alert('Fill all details');if(users.find(x=>x.email==sEmail.value))return alert('Email already registered');users.push({id:sId.value,name:sName.value,email:sEmail.value,pass:sPass.value});save();alert('Account created. Please login.');show('login')}
+document.querySelectorAll('.o').forEach((b,i,a)=>b.oninput=()=>{if(b.value&&a[i+1])a[i+1].focus()});
+function verifyOtp(){let code=[...document.querySelectorAll('.o')].map(x=>x.value).join('');code=='123456'?show('home'):alert('Wrong OTP. Enter 123456')}
+function startTimer(){let t=30;resend.style.display='none';let iv=setInterval(()=>{timer.innerText='Resend in '+t+'s';if(--t<0){clearInterval(iv);timer.innerText='';resend.style.display='inline';alert('OTP resent: 123456')}},1000)}
+function castVote(i){if(!openVoting)return alert('Voting is closed');if(voted.includes(cur.email))return alert('You have already voted');if(confirm('Vote for '+cands[i].name+'?')){cands[i].votes++;voted.push(cur.email);save();alert('Vote cast successfully');show('result')}}
+function adminLogin(){aEmail.value=='admin@gmail.com'&&aPass.value=='admin123'?show('admin'):alert('Wrong admin details')}
+function adminTab(id){document.querySelectorAll('.atab').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';render()}
+function logout(){show('login')}
+function updateProfile(){if(!newName.value)return alert('Enter name');cur.name=newName.value;save();render();alert('Profile updated')}
+function deleteUser(email){if(email=='asila@gmail.com')return alert('Main user cannot be deleted');if(confirm('Delete this user?')){users=users.filter(x=>x.email!=email);save();render()}}
+function toggleVoting(){openVoting=!openVoting;save();render();alert('Voting '+(openVoting?'Opened':'Closed'))}
+function resetVotes(){if(confirm('Reset all votes?')){cands.forEach(c=>c.votes=0);voted=[];save();render();alert('Votes reset')}}
+function downloadResult(){let txt=cands.map(c=>c.name+' - '+c.votes+' votes').join('\n');let a=document.createElement('a');a.href='data:text/plain,'+encodeURIComponent(txt);a.download='result.txt';a.click()}
+function bars(el){let total=cands.reduce((s,c)=>s+c.votes,0)||1;el.innerHTML=cands.map(c=>{let p=Math.round(c.votes/total*100);return '<b>'+c.name+'</b> ('+c.party+') - '+c.votes+' votes<div class="barbg"><div class="bar" style="width:'+p+'%">'+p+'%</div></div>'}).join('')}
+function renderUsers(){let q=(search.value||'').toLowerCase();userTable.innerHTML=users.filter(u=>u.name.toLowerCase().includes(q)).map(u=>'<tr><td>'+u.name+'</td><td>'+u.id+'</td><td>'+u.email+'</td><td>'+(voted.includes(u.email)?'<span class="badge">Voted</span>':'Not Voted')+'</td><td><a onclick="deleteUser(\''+u.email+'\')" style="color:red">Delete</a></td></tr>').join('')}
+function render(){let total=cands.reduce((s,c)=>s+c.votes,0);let win=[...cands].sort((a,b)=>b.votes-a.votes)[0];
+document.querySelectorAll('.uname').forEach(x=>x.innerText=cur.name);
+hVoters.innerText=users.length+20;hVotes.innerText=total;hTurn.innerText=Math.round(total/(users.length+20)*100)+'%';
+vStatus.innerText=openVoting?'Open':'Closed';setStatus.innerText=openVoting?'Open':'Closed';
+candGrid.innerHTML=cands.map((c,i)=>'<div class="box"><div class="pic">'+c.name[0]+'</div><h3>'+c.name+'</h3><p>'+c.party+'</p><button class="btn" onclick="castVote('+i+')">Vote</button></div>').join('');
+winnerText.innerHTML='🏆 Leading Candidate: <b>'+win.name+'</b> with '+win.votes+' votes';bars(resultBox);bars(adminBars);
+dPic.innerText=cur.name[0];dEmail.innerText=cur.email;dId.innerText='Voter ID: '+cur.id;
+dStatus.innerHTML=voted.includes(cur.email)?'<span class="badge">✓ Vote Cast Successfully</span>':'Not voted yet<br><button class="btn" onclick="show(\'vote\')">Vote Now</button>';
+aVoters.innerText=users.length+20;aVotes.innerText=total;aPending.innerText=users.length+20-total;aWinner.innerText=win.name;
+adminCand.innerHTML=cands.map(c=>'<div class="box"><div class="pic">'+c.name[0]+'</div><h3>'+c.name+'</h3><p>'+c.party+'</p><p><b>'+c.votes+' votes</b></p></div>').join('');
+renderUsers()}
+render();
+</script></body></html>
